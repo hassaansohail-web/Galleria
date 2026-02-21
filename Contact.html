@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="contact.css">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Cinzel:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+</head>
+
+<body>
+
+    <!-- ================= FIXED NAVBAR ================= -->
+    <!-- MOVED OUTSIDE of any overflow:hidden containers -->
+     <!-- ================= FIXED NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="index.html">
+        <img src="logo.png" alt="Galleria Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="Gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="Paintings.html">Paintings</a></li>
+          <li class="nav-item"><a class="nav-link  active" href="Contact.html">Contact Us</a></li>
+        </ul>
+
+        <!-- Cart Icon (Mobile) -->
+        <div class="nav-icons d-flex d-lg-none">
+          <a href="#" class="position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cart Icon (Desktop) -->
+      <div class="nav-icons d-none d-lg-flex">
+        <a href="#" class="position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+
+    </div>
+  </nav>
+  
+  <!-- ================= SHOPPING CART SIDEBAR ================= -->
+  <div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartSidebar" aria-labelledby="cartSidebarLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="cartSidebarLabel">
+        <i class="fas fa-shopping-bag me-2"></i>Your Collection
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <!-- Empty Cart State -->
+      <div id="emptyCart" class="empty-cart-state">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your collection is empty</p>
+        <span>Start adding beautiful paintings to your cart</span>
+      </div>
+
+      <!-- Cart Items Container -->
+      <div id="cartItems" class="cart-items-container"></div>
+
+      <!-- Cart Footer -->
+      <div id="cartFooter" class="cart-footer" style="display: none;">
+        <div class="cart-total-section">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-muted">Subtotal</span>
+            <span id="subtotal" class="text-gold">$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold text-white">Total</span>
+            <span id="totalPrice" class="total-price">$0.00</span>
+          </div>
+        </div>
+        <div class="cart-buttons">
+          <button type="button" class="btn btn-cancel" data-bs-dismiss="offcanvas">Cancel</button>
+          <button type="button" class="btn btn-place-order" onclick="placeOrder()">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content order-modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-body text-center">
+          <div class="success-icon">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3>Order Placed Successfully!</h3>
+          <p>Thank you for your purchase. Your beautiful paintings will be prepared with care and shipped to you soon.
+            &nbsp;</p>
+          <button type="button" class="btn btn-gold" data-bs-dismiss="modal" onclick="clearCart()">Continue
+            Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Spacer to prevent content from hiding behind fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- ================= PAGE HEADER ================= -->
+    <section class="page-header">
+        <div class="container">
+            <div class="header-content">
+                <span class="header-subtitle" style="color: white;font-weight: bold;">Get In Touch</span>
+                <h1 class="header-title">Contact Us</h1>
+                <div class="brush-stroke"></div>
+                <p class="header-desc">We'd love to hear from you. Whether you have a question about our collection,
+                    pricing, need a consultation, or anything else, our team is ready to answer all your questions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT CARDS ================= -->
+    <section class="contact-cards-section" id="contact-details">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Email Card -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="card-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="card-title">Email Us</h3>
+                        <p class="card-info">
+                            For general inquiries:<br>
+                            <a href="mailto:info@galleria.com">info@galleria.com</a><br><br>
+                            For support:<br>
+                            <a href="mailto:support@galleria.com">support@galleria.com</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="card-icon-wrapper">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3 class="card-title">Call Us</h3>
+                        <p class="card-info">
+                            Main Office:<br>
+                            <a href="tel:+921234567890">+92-123-456-7890</a><br><br>
+                            Customer Care:<br>
+                            <a href="tel:+929876543210">+92-987-654-3210</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Address Card -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="card-icon-wrapper">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="card-title">Visit Us</h3>
+                        <p class="card-info">
+                            Galleria Art Gallery<br>
+                            No: 58 A, East Madison Street<br>
+                            Baltimore, MD, USA 4508
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MAIN CONTACT SECTION ================= -->
+    <section class="main-contact-section" id="contact-form">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="row g-0">
+                    <!-- Form Section -->
+                    <div class="col-lg-7">
+                        <div class="form-section">
+                            <div class="form-header">
+                                <h2>Send a Message</h2>
+                                <p>Have a question or want to inquire about a specific artwork? Fill out the form below
+                                    and we'll get back to you as soon as possible.</p>
+                            </div>
+
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" id="name" placeholder=" " required>
+                                            <label class="form-label">Your Name</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <input type="email" class="form-control" id="email" placeholder=" "
+                                                required>
+                                            <label class="form-label">Email Address</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="text" class="form-control" id="subject" placeholder=" " required>
+                                    <label class="form-label">Subject</label>
+                                </div>
+
+                                <div class="form-group">
+                                    <textarea class="form-control" id="message" placeholder=" " required></textarea>
+                                    <label class="form-label">Your Message</label>
+                                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    Send Message <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Info Section -->
+                    <div class="col-lg-5">
+                        <div class="info-section">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Company</h4>
+                                    <p>Galleria Art Gallery<br>Est. 2010</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Specialization</h4>
+                                    <p>Contemporary & Classical Art<br>Custom Commissions</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Global Shipping</h4>
+                                    <p>Worldwide delivery available<br>Secure packaging guaranteed</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Authenticity</h4>
+                                    <p>100% Original artworks<br>Certificate of authenticity</p>
+                                </div>
+                            </div>
+
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MAP SECTION ================= -->
+    <section class="map-section" id="google-maps">
+        <div class="container">
+            <div class="map-container">
+                <div class="map-overlay">
+                    <h3><i class="fas fa-map-marked-alt me-2"></i>Our Location</h3>
+                    <p>No: 58 A, East Madison Street, Baltimore, MD, USA 4508</p>
+                    <a href="https://www.google.com/maps/dir//58+A,+East+Madison+Street,+Baltimore,+MD+21202,+USA"
+                        target="_blank" class="direction-btn">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+                <iframe class="map-frame"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3087.5!2d-76.6122!3d39.2904!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c8049!2s58+A+East+Madison+Street!5e0!3m2!1sen!2sus!4v1234567890"
+                    allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ SECTION ================= -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <span class="section-subtitle">Questions & Answers</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>How do I purchase paintings from Galleria?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can purchase paintings directly through our website by adding items to your cart, or by
+                            visiting our gallery in person. We also accept orders via email and phone. For high-value
+                            pieces, we offer personalized consultation services to help you find the perfect artwork.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Are all paintings displayed original artworks?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, absolutely! All paintings at Galleria are 100% original artworks created by talented
+                            artists. Each piece comes with a certificate of authenticity signed by the artist. We do not
+                            sell prints or reproductions unless explicitly stated.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Do you provide international shipping?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we ship worldwide! We have partnered with specialized art logistics companies to ensure
+                            safe delivery. All artworks are professionally packaged with protective materials. Shipping
+                            costs vary by destination and artwork size. Contact us for a custom shipping quote.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>What is your return and exchange policy?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a 14-day return policy for all purchases. If you're not completely satisfied with
+                            your artwork, you can return it in its original condition for a full refund or exchange.
+                            Custom commissioned pieces are non-refundable but can be modified within the agreed scope.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Can I commission a custom artwork?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! We work with a network of talented artists who accept commissions. Share your
+                            vision with us - whether it's a specific size, color scheme, or subject matter. We'll match
+                            you with the perfect artist and guide you through the entire creative process.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 6 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Do you offer art consultation services?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we provide complimentary art consultation both online and in-person. Our curators can
+                            help you select pieces that match your space, style, and budget. We also offer interior
+                            styling advice to ensure your artwork is displayed to its fullest potential.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BUSINESS HOURS ================= -->
+    <section class="hours-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="hours-card">
+                        <i class="far fa-clock hours-icon"></i>
+                        <h3>Gallery Hours</h3>
+                        <ul class="hours-list">
+                            <li>
+                                <span class="day">Monday - Friday</span>
+                                <span class="time">10:00 AM - 8:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Saturday</span>
+                                <span class="time">11:00 AM - 9:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Sunday</span>
+                                <span class="time">12:00 PM - 6:00 PM</span>
+                            </li>
+                        </ul>
+                        <span class="status-badge" id="statusBadge">Open Now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NEWSLETTER ================= -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Connected</h2>
+                <p>Subscribe to our newsletter for exclusive previews of new collections, upcoming exhibitions, and
+                    special offers reserved for our art community.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Footer -->
+    <footer class="galleria-footer">
+        <div class="container">
+            <div class="row">
+
+                <!-- Column 1: Logo & Contact -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-brand">
+                        <!-- Using the same logo as navbar -->
+                        <img src="logo.png" alt="Galleria Logo" class="footer-logo">
+                    </div>
+
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>No: 58 A, East Madison Street,<br>Baltimore, MD, USA 4508</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+00-12-34-56-78-9</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>support@galleria.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Divider -->
+                <div class="col-lg-1 d-none d-lg-block">
+                    <div class="footer-divider"></div>
+                </div>
+
+                <!-- Column 2: Featured Links -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0 footer-featured-links">
+                    <h4 class="footer-heading">Home</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Category</a></li>
+                        <li><a href="#">Collections</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Blogs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Useful Links -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-heading">About Us</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Our Company</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Store Directory</a></li>
+                        <li><a href="#">Terms Of Use</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: About Us -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Details</a></li>
+                        <li><a href="#">Contact Form</a></li>
+                        <li><a href="#">Google Maps</a></li>
+                        <li><a href="#">FAQ's</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Social Media -->
+                <div class="col-lg-2 col-md-6">
+                    <h4 class="footer-heading">Social Media</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook-f me-2"></i>Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram me-2"></i>Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-twitter me-2"></i>Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-youtube me-2"></i>Youtube</a></li>
+                        <li><a href="#"><i class="fab fa-snapchat-ghost me-2"></i>Snapchat</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    ©Galleria Art Gallery all rights Reserved
+                </div>
+
+                <div class="payment-methods">
+                    <img src="master card.jpg" alt="Mastercard" class="payment-icon">
+                    <img src="visa.webp" alt="Visa" class="payment-icon">
+                    <img src="Amex.jpg" alt="Amex" class="payment-icon">
+                    <img src="applepay.webp" alt="Apple Pay" class="payment-icon" style="padding: 5px;">
+                    <img src="skrill.jpg" alt="Skrill" class="payment-icon">
+                    <img src="paypal.webp" alt="PayPal" class="payment-icon">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button (Clock Style) -->
+    <div class="back-to-top" onclick="scrollToTop()" title="Back to Top">
+        <div class="clock-face">
+            <div class="clock-hand hour-hand"></div>
+            <div class="clock-hand minute-hand"></div>
+        </div>
+    </div>
+
+
+
+    <script src="contact.js"></script>
+
+    <!-- Bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>

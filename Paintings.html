@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galleria - Paintings Collection</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="paintings.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Cinzel:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+</head>
+
+<body>
+
+  <!-- ================= FIXED NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="index.html">
+        <img src="logo.png" alt="Galleria Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="Gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Paintings.html">Paintings</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contact Us</a></li>
+        </ul>
+
+        <!-- Cart Icon (Mobile) -->
+        <div class="nav-icons d-flex d-lg-none">
+          <a href="#" class="position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cart Icon (Desktop) -->
+      <div class="nav-icons d-none d-lg-flex">
+        <a href="#" class="position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+
+    </div>
+  </nav>
+  
+  <!-- ================= SHOPPING CART SIDEBAR ================= -->
+  <div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartSidebar" aria-labelledby="cartSidebarLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="cartSidebarLabel">
+        <i class="fas fa-shopping-bag me-2"></i>Your Collection
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <!-- Empty Cart State -->
+      <div id="emptyCart" class="empty-cart-state">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your collection is empty</p>
+        <span>Start adding beautiful paintings to your cart</span>
+      </div>
+
+      <!-- Cart Items Container -->
+      <div id="cartItems" class="cart-items-container"></div>
+
+      <!-- Cart Footer -->
+      <div id="cartFooter" class="cart-footer" style="display: none;">
+        <div class="cart-total-section">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-muted">Subtotal</span>
+            <span id="subtotal" class="text-gold">$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold text-white">Total</span>
+            <span id="totalPrice" class="total-price">$0.00</span>
+          </div>
+        </div>
+        <div class="cart-buttons">
+          <button type="button" class="btn btn-cancel" data-bs-dismiss="offcanvas">Cancel</button>
+          <button type="button" class="btn btn-place-order" onclick="placeOrder()">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content order-modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-body text-center">
+          <div class="success-icon">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3>Order Placed Successfully!</h3>
+          <p>Thank you for your purchase. Your beautiful paintings will be prepared with care and shipped to you soon.
+            &nbsp;</p>
+          <button type="button" class="btn btn-gold" data-bs-dismiss="modal" onclick="clearCart()">Continue
+            Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spacer -->
+  <div class="navbar-spacer"></div>
+
+  <!-- HERO SECTION -->
+  <section class="about-hero">
+    <div class="hero-content">
+      <span class="hero-subtitle">Discover Our Collection</span>
+      <h1 class="hero-title">Paintings Gallery</h1>
+      <p class="hero-desc">Explore our extensive collection of 50+ original paintings across multiple categories and
+        surfaces.</p>
+    </div>
+  </section>
+
+  <!-- ================= FILTER SECTION ================= -->
+  <section class="filter-section sticky-top" id="filterBar">
+    <div class="container-fluid">
+      <div class="filter-wrapper">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search paintings..." id="searchInput">
+        </div>
+        <div class="filter-groups">
+          <!-- Category Filter -->
+          <div class="filter-dropdown">
+            <button class="filter-btn" data-filter="category">
+              <span>Category</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-menu">
+              <div class="filter-option active" data-value="all">All Categories</div>
+              <div class="filter-option" data-value="abstract">Abstract Paintings</div>
+              <div class="filter-option" data-value="landscape">Landscape Paintings</div>
+              <div class="filter-option" data-value="flower">Flower Paintings</div>
+              <div class="filter-option" data-value="nature">Nature Paintings</div>
+              <div class="filter-option" data-value="figurative">Figurative Paintings</div>
+            </div>
+          </div>
+
+          <!-- Surface Filter -->
+          <div class="filter-dropdown">
+            <button class="filter-btn" data-filter="surface">
+              <span>Surface</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-menu">
+              <div class="filter-option active" data-value="all">All Surfaces</div>
+              <div class="filter-option" data-value="canvas">Canvas</div>
+              <div class="filter-option" data-value="paper">Paper</div>
+              <div class="filter-option" data-value="acrylic">Acrylic Sheet</div>
+              <div class="filter-option" data-value="fabric">Fabric</div>
+              <div class="filter-option" data-value="ohp">OHP Sheet</div>
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="filter-dropdown">
+            <button class="filter-btn" data-filter="price">
+              <span>Price</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-menu">
+              <div class="filter-option active" data-value="all">All Prices</div>
+              <div class="filter-option" data-value="0-50">Under $50</div>
+              <div class="filter-option" data-value="50-100">$50 - $100</div>
+              <div class="filter-option" data-value="100-250">$100 - $250</div>
+              <div class="filter-option" data-value="250-500">$250 - $500</div>
+              <div class="filter-option" data-value="500+">$500+</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="grid"><i class="fas fa-th-large"></i></button>
+          <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAINTINGS GRID ================= -->
+  <section class="paintings-gallery">
+    <div class="container-fluid">
+      <div class="results-header">
+        <span id="resultsCount">Showing 60 paintings</span>
+        <div class="sort-dropdown">
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name: A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid Container -->
+      <div class="paintings-grid" id="paintingsGrid">
+
+        <!-- ================= ABSTRACT PAINTINGS (10) ================= -->
+        <!-- Canvas (2) -->
+        <div class="painting-card" data-category="abstract" data-surface="canvas" data-price="145">
+          <div class="card-badge">Bestseller</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&h=800&fit=crop"
+              alt="Abstract Harmony" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Abstract Harmony", "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800", "$145", "Acrylic on Canvas", "24x36 inches", "abstract", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Abstract Harmony</h3>
+            <p class="card-artist">by Sarah Mitchell</p>
+            <div class="card-footer"><span class="card-price">$145.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="abstract" data-surface="canvas" data-price="189">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1501084817091-a4f3d1d19e07?w=600&h=800&fit=crop"
+              alt="Chromatic Dreams" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Chromatic Dreams", "https://images.unsplash.com/photo-1501084817091-a4f3d1d19e07?w=800", "$189", "Oil on Canvas", "30x40 inches", "abstract", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Chromatic Dreams</h3>
+            <p class="card-artist">by Michael Chen</p>
+            <div class="card-footer"><span class="card-price">$189.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper (2) -->
+        <div class="painting-card" data-category="abstract" data-surface="paper" data-price="65">
+          <div class="card-badge new">New</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&h=800&fit=crop"
+              alt="Fluid Dreams" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Fluid Dreams", "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800", "$65", "Watercolor on Paper", "18x24 inches", "abstract", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Fluid Dreams</h3>
+            <p class="card-artist">by James Chen</p>
+            <div class="card-footer"><span class="card-price">$65.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="abstract" data-surface="paper" data-price="78">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=800&fit=crop"
+              alt="Geometric Abstraction" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Geometric Abstraction", "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800", "$78", "Mixed Media on Paper", "16x20 inches", "abstract", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Geometric Abstraction</h3>
+            <p class="card-artist">by Elena Rodriguez</p>
+            <div class="card-footer"><span class="card-price">$78.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acrylic Sheet (2) -->
+        <div class="painting-card" data-category="abstract" data-surface="acrylic" data-price="195">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=600&h=800&fit=crop"
+              alt="Layered Light" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Layered Light", "https://images.unsplash.com/photo-1549490349-8643362247b5?w=800", "$195", "Acrylic on Acrylic Sheet", "20x30 inches", "abstract", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Layered Light</h3>
+            <p class="card-artist">by David Kim</p>
+            <div class="card-footer"><span class="card-price">$195.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="abstract" data-surface="acrylic" data-price="210">
+          <div class="card-badge">Premium</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=600&h=800&fit=crop"
+              alt="Prismatic Vision" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Prismatic Vision", "https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=800", "$210", "Acrylic on Acrylic Sheet", "24x36 inches", "abstract", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Prismatic Vision</h3>
+            <p class="card-artist">by Sophia Wells</p>
+            <div class="card-footer"><span class="card-price">$210.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>5.0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fabric (2) -->
+        <div class="painting-card" data-category="abstract" data-surface="fabric" data-price="145">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600&h=800&fit=crop"
+              alt="Textile Rhythms" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Textile Rhythms", "https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800", "$145", "Acrylic on Fabric", "30x40 inches", "abstract", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Textile Rhythms</h3>
+            <p class="card-artist">by Amina Hassan</p>
+            <div class="card-footer"><span class="card-price">$145.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="abstract" data-surface="fabric" data-price="168">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1554188248-986adbb73be4?w=600&h=800&fit=crop" alt="Woven Dreams"
+              class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Woven Dreams", "https://images.unsplash.com/photo-1554188248-986adbb73be4?w=800", "$168", "Mixed Media on Fabric", "24x36 inches", "abstract", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Woven Dreams</h3>
+            <p class="card-artist">by Carlos Mendez</p>
+            <div class="card-footer"><span class="card-price">$168.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OHP Sheet (2) -->
+        <div class="painting-card" data-category="abstract" data-surface="ohp" data-price="135">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&h=800&fit=crop"
+              alt="Transparent Dimensions" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Transparent Dimensions", "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800", "$135", "Ink on OHP Sheet", "18x24 inches", "abstract", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Transparent Dimensions</h3>
+            <p class="card-artist">by Yuki Tanaka</p>
+            <div class="card-footer"><span class="card-price">$135.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="abstract" data-surface="ohp" data-price="155">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=600&h=800&fit=crop"
+              alt="Light Through Layers" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Light Through Layers", "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=800", "$155", "Acrylic on OHP Sheet", "20x30 inches", "abstract", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Abstract</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Light Through Layers</h3>
+            <p class="card-artist">by Robert Chen</p>
+            <div class="card-footer"><span class="card-price">$155.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= LANDSCAPE PAINTINGS (10) ================= -->
+        <!-- Canvas (2) -->
+        <div class="painting-card" data-category="landscape" data-surface="canvas" data-price="350">
+          <div class="card-badge">Featured</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=600&h=800&fit=crop"
+              alt="Mountain Serenity" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Mountain Serenity", "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=800", "$350", "Oil on Canvas", "30x40 inches", "landscape", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Mountain Serenity</h3>
+            <p class="card-artist">by Robert Williams</p>
+            <div class="card-footer"><span class="card-price">$350.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>5.0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="landscape" data-surface="canvas" data-price="295">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1518623489648-a173ef7824f3?w=600&h=800&fit=crop"
+              alt="Alpine Lake" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Alpine Lake", "https://images.unsplash.com/photo-1518623489648-a173ef7824f3?w=800", "$295", "Acrylic on Canvas", "24x36 inches", "landscape", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Alpine Lake</h3>
+            <p class="card-artist">by Emma Watson</p>
+            <div class="card-footer"><span class="card-price">$295.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper (2) -->
+        <div class="painting-card" data-category="landscape" data-surface="paper" data-price="85">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600&h=800&fit=crop"
+              alt="Autumn Path" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Autumn Path", "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800", "$85", "Watercolor on Paper", "16x20 inches", "landscape", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Autumn Path</h3>
+            <p class="card-artist">by Thomas Keller</p>
+            <div class="card-footer"><span class="card-price">$85.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="landscape" data-surface="paper" data-price="95">
+          <div class="card-badge new">New</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=800&fit=crop"
+              alt="Desert Dunes" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Desert Dunes", "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800", "$95", "Pastel on Paper", "18x24 inches", "landscape", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Desert Dunes</h3>
+            <p class="card-artist">by Layla Ahmed</p>
+            <div class="card-footer"><span class="card-price">$95.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acrylic Sheet (2) -->
+        <div class="painting-card" data-category="landscape" data-surface="acrylic" data-price="245">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1577720643272-265f09367456?w=600&h=800&fit=crop"
+              alt="Coastal Vista" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Coastal Vista", "https://images.unsplash.com/photo-1577720643272-265f09367456?w=800", "$245", "Acrylic on Acrylic Sheet", "24x36 inches", "landscape", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Coastal Vista</h3>
+            <p class="card-artist">by Maria Santos</p>
+            <div class="card-footer"><span class="card-price">$245.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="landscape" data-surface="acrylic" data-price="230">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=800&fit=crop"
+              alt="Forest Canopy" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Forest Canopy", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800", "$230", "Acrylic on Acrylic Sheet", "20x30 inches", "landscape", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Forest Canopy</h3>
+            <p class="card-artist">by John Miller</p>
+            <div class="card-footer"><span class="card-price">$230.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fabric (2) -->
+        <div class="painting-card" data-category="landscape" data-surface="fabric" data-price="175">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=600&h=800&fit=crop"
+              alt="Rolling Hills" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Rolling Hills", "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800", "$175", "Oil on Fabric", "24x36 inches", "landscape", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Rolling Hills</h3>
+            <p class="card-artist">by Patricia O'Connor</p>
+            <div class="card-footer"><span class="card-price">$175.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="landscape" data-surface="fabric" data-price="195">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1433838552652-f9a46b332c40?w=600&h=800&fit=crop"
+              alt="Misty Morning" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Misty Morning", "https://images.unsplash.com/photo-1433838552652-f9a46b332c40?w=800", "$195", "Acrylic on Fabric", "30x40 inches", "landscape", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Misty Morning</h3>
+            <p class="card-artist">by William Turner</p>
+            <div class="card-footer"><span class="card-price">$195.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OHP Sheet (2) -->
+        <div class="painting-card" data-category="landscape" data-surface="ohp" data-price="165">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1682687221038-404cb8830901?w=600&h=800&fit=crop"
+              alt="Sunset Horizon" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Sunset Horizon", "https://images.unsplash.com/photo-1682687221038-404cb8830901?w=800", "$165", "Ink on OHP Sheet", "18x24 inches", "landscape", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Sunset Horizon</h3>
+            <p class="card-artist">by Hiroshi Yamamoto</p>
+            <div class="card-footer"><span class="card-price">$165.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="landscape" data-surface="ohp" data-price="185">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=800&fit=crop"
+              alt="Winter Forest" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Winter Forest", "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800", "$185", "Acrylic on OHP Sheet", "20x30 inches", "landscape", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Landscape</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Winter Forest</h3>
+            <p class="card-artist">by Anna Kovalenko</p>
+            <div class="card-footer"><span class="card-price">$185.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= FLOWER PAINTINGS (10) ================= -->
+        <!-- Canvas (2) -->
+        <div class="painting-card" data-category="flower" data-surface="canvas" data-price="280">
+          <div class="card-badge">Bestseller</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=600&h=800&fit=crop"
+              alt="Blooming Roses" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Blooming Roses", "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800", "$280", "Oil on Canvas", "20x24 inches", "flower", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Blooming Roses</h3>
+            <p class="card-artist">by Maria Santos</p>
+            <div class="card-footer"><span class="card-price">$280.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="flower" data-surface="canvas" data-price="265">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1533038590840-1cde6e668a91?w=600&h=800&fit=crop"
+              alt="Sunflower Field" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Sunflower Field", "https://images.unsplash.com/photo-1533038590840-1cde6e668a91?w=800", "$265", "Acrylic on Canvas", "24x30 inches", "flower", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Sunflower Field</h3>
+            <p class="card-artist">by Vincent Chen</p>
+            <div class="card-footer"><span class="card-price">$265.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper (2) -->
+        <div class="painting-card" data-category="flower" data-surface="paper" data-price="65">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=800&fit=crop"
+              alt="Cherry Blossoms" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Cherry Blossoms", "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800", "$65", "Watercolor on Paper", "12x16 inches", "flower", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Cherry Blossoms</h3>
+            <p class="card-artist">by Yuki Tanaka</p>
+            <div class="card-footer"><span class="card-price">$65.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="flower" data-surface="paper" data-price="75">
+          <div class="card-badge new">New</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=600&h=800&fit=crop"
+              alt="Wildflower Meadow" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Wildflower Meadow", "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=800", "$75", "Gouache on Paper", "16x20 inches", "flower", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Wildflower Meadow</h3>
+            <p class="card-artist">by Emma Lewis</p>
+            <div class="card-footer"><span class="card-price">$75.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acrylic Sheet (2) -->
+        <div class="painting-card" data-category="flower" data-surface="acrylic" data-price="195">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1530908295418-a12e326966ba?w=600&h=800&fit=crop"
+              alt="Orchid Elegance" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Orchid Elegance", "https://images.unsplash.com/photo-1530908295418-a12e326966ba?w=800", "$195", "Acrylic on Acrylic Sheet", "18x24 inches", "flower", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Orchid Elegance</h3>
+            <p class="card-artist">by Sophia Chen</p>
+            <div class="card-footer"><span class="card-price">$195.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="flower" data-surface="acrylic" data-price="210">
+          <div class="card-image-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1707620416035-f477a4662bd7?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Lily Pond" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Lily Pond", "https://images.unsplash.com/photo-1707620416035-f477a4662bd7?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", "$210", "Acrylic on Acrylic Sheet", "20x30 inches", "flower", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Lily Pond</h3>
+            <p class="card-artist">by Claude Martin</p>
+            <div class="card-footer"><span class="card-price">$210.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fabric (2) -->
+        <div class="painting-card" data-category="flower" data-surface="fabric" data-price="95">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&h=800&fit=crop"
+              alt="Tulip Garden" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Tulip Garden", "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800", "$95", "Poster Color on Fabric", "16x20 inches", "flower", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Tulip Garden</h3>
+            <p class="card-artist">by Lisa Anderson</p>
+            <div class="card-footer"><span class="card-price">$95.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="flower" data-surface="fabric" data-price="125">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=600&h=800&fit=crop"
+              alt="Botanical Study" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Botanical Study", "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=800", "$125", "Fabric Paint on Silk", "18x24 inches", "flower", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Botanical Study</h3>
+            <p class="card-artist">by Meera Patel</p>
+            <div class="card-footer"><span class="card-price">$125.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OHP Sheet (2) -->
+        <div class="painting-card" data-category="flower" data-surface="ohp" data-price="135">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&h=800&fit=crop"
+              alt="Floral Transparency" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Floral Transparency", "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800", "$135", "Ink on OHP Sheet", "14x18 inches", "flower", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Floral Transparency</h3>
+            <p class="card-artist">by Lin Wei</p>
+            <div class="card-footer"><span class="card-price">$135.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="flower" data-surface="ohp" data-price="145">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1471899236350-e3016bf1e69e?w=600&h=800&fit=crop"
+              alt="Pressed Petals" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Pressed Petals", "https://images.unsplash.com/photo-1471899236350-e3016bf1e69e?w=800", "$145", "Acrylic on OHP Sheet", "16x20 inches", "flower", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Flower</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Pressed Petals</h3>
+            <p class="card-artist">by Rachel Green</p>
+            <div class="card-footer"><span class="card-price">$145.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= NATURE PAINTINGS (10) ================= -->
+        <!-- Canvas (2) -->
+        <div class="painting-card" data-category="nature" data-surface="canvas" data-price="220">
+          <div class="card-badge">Featured</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=600&h=800&fit=crop"
+              alt="Forest Whispers" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Forest Whispers", "https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=800", "$220", "Acrylic on Canvas", "24x36 inches", "nature", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Forest Whispers</h3>
+            <p class="card-artist">by David Kumar</p>
+            <div class="card-footer"><span class="card-price">$220.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="nature" data-surface="canvas" data-price="260">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1440342359743-84fcb8c21f21?w=600&h=800&fit=crop"
+              alt="Waterfall Symphony" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Waterfall Symphony", "https://images.unsplash.com/photo-1440342359743-84fcb8c21f21?w=800", "$260", "Oil on Canvas", "30x40 inches", "nature", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Waterfall Symphony</h3>
+            <p class="card-artist">by Jennifer Wu</p>
+            <div class="card-footer"><span class="card-price">$260.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper (2) -->
+        <div class="painting-card" data-category="nature" data-surface="paper" data-price="75">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&h=800&fit=crop"
+              alt="Mountain Stream" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Mountain Stream", "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800", "$75", "Watercolor on Paper", "14x18 inches", "nature", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Mountain Stream</h3>
+            <p class="card-artist">by Thomas Cole</p>
+            <div class="card-footer"><span class="card-price">$75.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="nature" data-surface="paper" data-price="85">
+          <div class="card-badge new">New</div>
+          <div class="card-image-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1761515712230-78dcd02da39b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Autumn Woods" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Autumn Woods", "https://images.unsplash.com/photo-1761515712230-78dcd02da39b?q=80&w=800", "$85", "Pastel on Paper", "16x20 inches", "nature", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Autumn Woods</h3>
+            <p class="card-artist">by Sarah Johnson</p>
+            <div class="card-footer"><span class="card-price">$85.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acrylic Sheet (2) -->
+        <div class="painting-card" data-category="nature" data-surface="acrylic" data-price="185">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1503785640985-f62e3aeee448?w=600&h=800&fit=crop"
+              alt="Sunlit Grove" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Sunlit Grove", "https://images.unsplash.com/photo-1503785640985-f62e3aeee448?w=800", "$185", "Acrylic on Acrylic Sheet", "20x24 inches", "nature", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Sunlit Grove</h3>
+            <p class="card-artist">by Michael Torres</p>
+            <div class="card-footer"><span class="card-price">$185.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="nature" data-surface="acrylic" data-price="205">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=600&h=800&fit=crop"
+              alt="Desert Bloom" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Desert Bloom", "https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=800", "$205", "Acrylic on Acrylic Sheet", "24x30 inches", "nature", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Desert Bloom</h3>
+            <p class="card-artist">by Carlos Rivera</p>
+            <div class="card-footer"><span class="card-price">$205.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fabric (2) -->
+        <div class="painting-card" data-category="nature" data-surface="fabric" data-price="155">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&h=800&fit=crop" alt="Meadow Grass"
+              class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Meadow Grass", "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800", "$155", "Fabric Paint on Linen", "18x24 inches", "nature", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Meadow Grass</h3>
+            <p class="card-artist">by Emma Thompson</p>
+            <div class="card-footer"><span class="card-price">$155.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="nature" data-surface="fabric" data-price="175">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1525498128493-380d1990a112?w=600&h=800&fit=crop"
+              alt="Woodland Ferns" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Woodland Ferns", "https://images.unsplash.com/photo-1525498128493-380d1990a112?w=800", "$175", "Oil on Fabric", "20x30 inches", "nature", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Woodland Ferns</h3>
+            <p class="card-artist">by Oliver Smith</p>
+            <div class="card-footer"><span class="card-price">$175.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OHP Sheet (2) -->
+        <div class="painting-card" data-category="nature" data-surface="ohp" data-price="150">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&h=800&fit=crop"
+              alt="Ocean Waves" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Ocean Waves", "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800", "$150", "Enamel on OHP Sheet", "18x24 inches", "nature", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Ocean Waves</h3>
+            <p class="card-artist">by Michael Torres</p>
+            <div class="card-footer"><span class="card-price">$150.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="nature" data-surface="ohp" data-price="165">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=600&h=800&fit=crop"
+              alt="Northern Lights" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Northern Lights", "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=800", "$165", "Acrylic on OHP Sheet", "20x30 inches", "nature", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Nature</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Northern Lights</h3>
+            <p class="card-artist">by Astrid Bergman</p>
+            <div class="card-footer"><span class="card-price">$165.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= FIGURATIVE PAINTINGS (10) ================= -->
+        <!-- Canvas (2) -->
+        <div class="painting-card" data-category="figurative" data-surface="canvas" data-price="450">
+          <div class="card-badge">Premium</div>
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=600&h=800&fit=crop"
+              alt="Eternal Grace" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Eternal Grace", "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=800", "$450", "Oil on Canvas", "30x40 inches", "figurative", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">Eternal Grace</h3>
+            <p class="card-artist">by Isabella Romano</p>
+            <div class="card-footer"><span class="card-price">$450.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>5.0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="figurative" data-surface="canvas" data-price="395">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1536922246289-88c42f957773?w=600&h=800&fit=crop"
+              alt="The Thinker" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("The Thinker", "https://images.unsplash.com/photo-1536922246289-88c42f957773?w=800", "$395", "Acrylic on Canvas", "24x36 inches", "figurative", "canvas")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">Canvas</span></div>
+            <h3 class="card-title">The Thinker</h3>
+            <p class="card-artist">by Marcus Reed</p>
+            <div class="card-footer"><span class="card-price">$395.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper (2) -->
+        <div class="painting-card" data-category="figurative" data-surface="paper" data-price="75">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=800&fit=crop"
+              alt="Portrait Study" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Portrait Study", "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800", "$75", "Charcoal on Paper", "14x17 inches", "figurative", "paper")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">Paper</span></div>
+            <h3 class="card-title">Portrait Study</h3>
+            <p class="card-artist">by Thomas Wright</p>
+            <div class="card-footer"><span class="card-price">$75.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.5</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="figurative" data-surface="paper" data-price="95">
+          <div class="card-badge new">New</div>
+
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&h=800&fit=crop"
+              alt="Dancer's Pose" class="card-image">
+
+            <div class="card-overlay">
+              <button class="quick-view-btn" onclick="openQuickView(
+          `Dancer's Pose`,
+          `https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800`,
+          `$95`,
+          `Pastel on Paper`,
+          `18x24 inches`,
+          `figurative`,
+          `paper`
+        )">
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+
+              <button class="add-cart-btn">
+                <i class="fas fa-shopping-bag"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info">
+            <div class="card-meta">
+              <span class="meta-tag">Figurative</span>
+              <span class="meta-tag">Paper</span>
+            </div>
+
+            <h3 class="card-title">Dancer's Pose</h3>
+            <p class="card-artist">by Elena Petrova</p>
+
+            <div class="card-footer">
+              <span class="card-price">$95.00</span>
+              <div class="card-rating">
+                <i class="fas fa-star"></i>
+                <span>4.7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Acrylic Sheet (2) -->
+        <div class="painting-card" data-category="figurative" data-surface="acrylic" data-price="275">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&h=800&fit=crop"
+              alt="Urban Portrait" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Urban Portrait", "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800", "$275", "Acrylic on Acrylic Sheet", "20x30 inches", "figurative", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Urban Portrait</h3>
+            <p class="card-artist">by Diego Mendez</p>
+            <div class="card-footer"><span class="card-price">$275.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="figurative" data-surface="acrylic" data-price="295">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600&h=800&fit=crop"
+              alt="Contemplation" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Contemplation", "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800", "$295", "Acrylic on Acrylic Sheet", "24x30 inches", "figurative", "acrylic")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">Acrylic</span></div>
+            <h3 class="card-title">Contemplation</h3>
+            <p class="card-artist">by Sofia Laurent</p>
+            <div class="card-footer"><span class="card-price">$295.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fabric (2) -->
+        <div class="painting-card" data-category="figurative" data-surface="fabric" data-price="185">
+          <div class="card-image-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1751006846381-6c379742b08a?q=80&w=397&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Silk Portrait" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Silk Portrait", "https://images.unsplash.com/photo-1751006846381-6c379742b08a?q=80&w=800", "$185", "Fabric Paint on Silk", "16x20 inches", "figurative", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Silk Portrait</h3>
+            <p class="card-artist">by Ming Lee</p>
+            <div class="card-footer"><span class="card-price">$185.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="figurative" data-surface="fabric" data-price="205">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1554188248-986adbb73be4?w=600&h=800&fit=crop"
+              alt="Textile Figure" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Textile Figure", "https://images.unsplash.com/photo-1554188248-986adbb73be4?w=800", "$205", "Mixed Media on Fabric", "24x30 inches", "figurative", "fabric")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">Fabric</span></div>
+            <h3 class="card-title">Textile Figure</h3>
+            <p class="card-artist">by Ananya Sharma</p>
+            <div class="card-footer"><span class="card-price">$205.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OHP Sheet (2) -->
+        <div class="painting-card" data-category="figurative" data-surface="ohp" data-price="165">
+          <div class="card-image-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1637676229009-d8345a94d451?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Ghost Portrait" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Ghost Portrait", "https://images.unsplash.com/photo-1637676229009-d8345a94d451?q=80&w=800", "$165", "Ink on OHP Sheet", "16x20 inches", "figurative", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Ghost Portrait</h3>
+            <p class="card-artist">by Victor Hugo</p>
+            <div class="card-footer"><span class="card-price">$165.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-card" data-category="figurative" data-surface="ohp" data-price="185">
+          <div class="card-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1501084817091-a4f3d1d19e07?w=600&h=800&fit=crop"
+              alt="Transparent Figure" class="card-image">
+            <div class="card-overlay">
+              <button class="quick-view-btn"
+                onclick='openQuickView("Transparent Figure", "https://images.unsplash.com/photo-1501084817091-a4f3d1d19e07?w=800", "$185", "Acrylic on OHP Sheet", "18x24 inches", "figurative", "ohp")'>
+                <i class="fas fa-eye"></i> Quick View
+              </button>
+              <button class="add-cart-btn"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta"><span class="meta-tag">Figurative</span><span class="meta-tag">OHP</span></div>
+            <h3 class="card-title">Transparent Figure</h3>
+            <p class="card-artist">by Alex Chen</p>
+            <div class="card-footer"><span class="card-price">$185.00</span>
+              <div class="card-rating"><i class="fas fa-star"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+  </section>
+
+  <!-- ================= SURFACE SHOWCASE ================= -->
+  <section class="medium-showcase">
+    <div class="container-fluid">
+      <div class="section-header text-center">
+        <span class="section-label">Artistic Surfaces</span>
+        <h2 class="section-title">Painting Surfaces</h2>
+      </div>
+      <div class="medium-grid">
+        <div class="medium-card" onclick="filterBySurface('canvas')">
+          <div class="medium-icon"><i class="fas fa-square"></i></div>
+          <h4>Canvas</h4>
+          <span class="medium-count">10 paintings</span>
+        </div>
+        <div class="medium-card" onclick="filterBySurface('paper')">
+          <div class="medium-icon"><i class="fas fa-file-alt"></i></div>
+          <h4>Paper</h4>
+          <span class="medium-count">10 paintings</span>
+        </div>
+        <div class="medium-card" onclick="filterBySurface('acrylic')">
+          <div class="medium-icon"><i class="fas fa-gem"></i></div>
+          <h4>Acrylic Sheet</h4>
+          <span class="medium-count">10 paintings</span>
+        </div>
+        <div class="medium-card" onclick="filterBySurface('fabric')">
+          <div class="medium-icon"><i class="fas fa-tshirt"></i></div>
+          <h4>Fabric</h4>
+          <span class="medium-count">10 paintings</span>
+        </div>
+        <div class="medium-card" onclick="filterBySurface('ohp')">
+          <div class="medium-icon"><i class="fas fa-layer-group"></i></div>
+          <h4>OHP Sheet</h4>
+          <span class="medium-count">10 paintings</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUICK VIEW MODAL ================= -->
+  <div class="quick-view-modal" id="quickViewModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeQuickView()"><i class="fas fa-times"></i></button>
+      <div class="modal-body">
+        <div class="modal-image">
+          <img src="" alt="" id="modalImage">
+        </div>
+        <div class="modal-info">
+          <span class="modal-category" id="modalCategory">Category</span>
+          <h2 id="modalTitle">Painting Title</h2>
+          <p class="modal-artist" id="modalArtist">by Artist Name</p>
+          <div class="modal-meta">
+            <div class="meta-item">
+              <i class="fas fa-ruler-combined"></i>
+              <span id="modalSize">24x36 inches</span>
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-layer-group"></i>
+              <span id="modalMedium">Oil on Canvas</span>
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-palette"></i>
+              <span id="modalSurface">Surface Type</span>
+            </div>
+          </div>
+          <p class="modal-description">This exquisite piece showcases masterful technique and artistic vision. Perfect
+            for adding sophistication to any collection.</p>
+          <div class="modal-price" id="modalPrice">$120.00</div>
+          <div class="modal-actions">
+            <button class="btn-primary"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+            <!-- <button class="btn-secondary"><i class="far fa-heart"></i></button> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="galleria-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <div class="footer-brand">
+            <img src="logo.png" alt="Galleria Logo" class="footer-logo">
+          </div>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i><span>No: 58 A, East Madison Street,<br>Baltimore, MD, USA
+                4508</span></li>
+            <li><i class="fas fa-phone-alt"></i><span>+00-12-34-56-78-9</span></li>
+            <li><i class="fas fa-envelope"></i><span>support@galleria.com</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-1 d-none d-lg-block">
+          <div class="footer-divider"></div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0 footer-featured-links">
+          <h4 class="footer-heading">Home</h4>
+          <ul class="footer-links">
+            <li><a href="#">Category</a></li>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Testimonials</a></li>
+            <li><a href="#">Blogs</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+          <h4 class="footer-heading">About Us</h4>
+          <ul class="footer-links">
+            <li><a href="#">Our Company</a></li>
+            <li><a href="#">Accessibility</a></li>
+            <li><a href="#">Store Directory</a></li>
+            <li><a href="#">Terms Of Use</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+          <h4 class="footer-heading">Contact Us</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Details</a></li>
+            <li><a href="#">Contact Form</a></li>
+            <li><a href="#">Google Maps</a></li>
+            <li><a href="#">FAQ's</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-heading">Social Media</h4>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fab fa-facebook-f me-2"></i>Facebook</a></li>
+            <li><a href="#"><i class="fab fa-instagram me-2"></i>Instagram</a></li>
+            <li><a href="#"><i class="fab fa-twitter me-2"></i>Twitter</a></li>
+            <li><a href="#"><i class="fab fa-youtube me-2"></i>Youtube</a></li>
+            <li><a href="#"><i class="fab fa-snapchat-ghost me-2"></i>Snapchat</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">©Galleria Art Gallery all rights Reserved</div>
+        <div class="payment-methods">
+          <img src="master card.jpg" alt="Mastercard" class="payment-icon">
+          <img src="visa.webp" alt="Visa" class="payment-icon">
+          <img src="Amex.jpg" alt="Amex" class="payment-icon">
+          <img src="applepay.webp" alt="Apple Pay" class="payment-icon" style="padding: 5px;">
+          <img src="skrill.jpg" alt="Skrill" class="payment-icon">
+          <img src="paypal.webp" alt="PayPal" class="payment-icon">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" onclick="scrollToTop()" title="Back to Top">
+    <div class="clock-face">
+      <div class="clock-hand hour-hand"></div>
+      <div class="clock-hand minute-hand"></div>
+    </div>
+  </div>
+
+  <script src="paintings.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

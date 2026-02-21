@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Galleria</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="about.css">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Cinzel:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+</head>
+
+<body>
+
+    <!-- ================= FIXED NAVBAR ================= -->
+    <!-- MOVED OUTSIDE of any overflow:hidden containers -->
+    <!-- ================= FIXED NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Galleria Logo">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Paintings.html">Paintings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contact.html">Contact Us</a></li>
+                </ul>
+
+                <!-- Cart Icon (Mobile) -->
+                <div class="nav-icons d-flex d-lg-none">
+                    <a href="#" class="position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cart Icon (Desktop) -->
+            <div class="nav-icons d-none d-lg-flex">
+                <a href="#" class="position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- ================= SHOPPING CART SIDEBAR ================= -->
+    <div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartSidebar"
+        aria-labelledby="cartSidebarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="cartSidebarLabel">
+                <i class="fas fa-shopping-bag me-2"></i>Your Collection
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <!-- Empty Cart State -->
+            <div id="emptyCart" class="empty-cart-state">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your collection is empty</p>
+                <span>Start adding beautiful paintings to your cart</span>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cartItems" class="cart-items-container"></div>
+
+            <!-- Cart Footer -->
+            <div id="cartFooter" class="cart-footer" style="display: none;">
+                <div class="cart-total-section">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span id="subtotal" class="text-gold">$0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold text-white">Total</span>
+                        <span id="totalPrice" class="total-price">$0.00</span>
+                    </div>
+                </div>
+                <div class="cart-buttons">
+                    <button type="button" class="btn btn-cancel" data-bs-dismiss="offcanvas">Cancel</button>
+                    <button type="button" class="btn btn-place-order" onclick="placeOrder()">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content order-modal-content">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-body text-center">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3>Order Placed Successfully!</h3>
+                    <p>Thank you for your purchase. Your beautiful paintings will be prepared with care and shipped to
+                        you soon.
+                        &nbsp;</p>
+                    <button type="button" class="btn btn-gold" data-bs-dismiss="modal" onclick="clearCart()">Continue
+                        Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spacer to prevent content from hiding behind fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+
+    <!-- HERO SECTION -->
+    <section class="about-hero">
+        <div class="hero-content">
+            <span class="hero-subtitle">Discover Our Story</span>
+            <h1 class="hero-title">About Galleria</h1>
+            <p class="hero-desc">Bridging the gap between timeless masterpieces and modern digital expression. We are
+                more than a gallery; we are a sanctuary for the soul of art.</p>
+        </div>
+    </section>
+
+    <!-- COMPANY OVERVIEW & MISSION/VISION -->
+    <section class="section-padding light-section" id="company">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <span class="section-label">Who We Are</span>
+                    <h2 class="section-title">Curators of the Digital Renaissance</h2>
+                    <p class="lead mb-4">Galleria stands at the intersection of tradition and innovation. Founded with
+                        the belief that art should be accessible to everyone, we have built a global platform that
+                        connects visionary artists with passionate collectors.</p>
+                    <p>From abstract expressionism to classical realism, our diverse portfolio reflects the multifaceted
+                        nature of human creativity. We utilize cutting-edge technology to provide an immersive viewing
+                        experience, ensuring every brushstroke and texture is visible in high fidelity.</p>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <div class="position-relative">
+                        <img src="about.jpg" alt="Gallery Interior" class="img-fluid rounded-3 shadow-lg"
+                            style="border: 1px solid #ddd;">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 border border-2 rounded-3"
+                            style="transform: translate(20px, 20px); z-index: -1; border-color: var(--text-gold) !important; opacity: 0.3;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-5" id="mission">
+                <div class="col-md-6">
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-compass"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To democratize art ownership by promoting creativity and connecting art lovers with
+                            meaningful, soul-stirring artwork. We strive to empower artists by providing them with a
+                            global stage to showcase their talent and tell their stories.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Our Vision</h3>
+                        <p>To become the world's most recognized digital art gallery, setting the standard for how art
+                            is experienced online. We envision a future where physical borders do not limit cultural
+                            exchange, and art is the universal language of connection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- OUR JOURNEY (TIMELINE) - FIXED VERSION -->
+    <section class="section-padding timeline-section" id="timeline">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-label"
+                    style="color: #f5d27b; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 15px;">Our
+                    History</span>
+                <h2
+                    style="color: #ffffff; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; display: block; margin-bottom: 20px;">
+                    The Journey So Far</h2>
+                <div style="width: 60px; height: 3px; background: #d4a574; margin: 0 auto;"></div>
+            </div>
+
+            <div class="timeline">
+                <!-- Item 1 -->
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2018</span>
+                        <h3>The Inception</h3>
+                        <p>Galleria was founded in a small studio apartment with a mission to digitize the art viewing
+                            experience.</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2020</span>
+                        <h3>Global Expansion</h3>
+                        <p>Launched our international shipping program, connecting artists from 15+ countries with
+                            collectors worldwide.</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2022</span>
+                        <h3>The Digital Fair</h3>
+                        <p>Hosted the first "Future Fest," a virtual reality art exhibition attended by over 50,000
+                            visitors.</p>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2024</span>
+                        <h3>Industry Recognition</h3>
+                        <p>Awarded "Best Digital Gallery Experience" and expanded our team to 50+ curators and tech
+                            experts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US (BENTO GRID) - ALL CARDS WITH BACKGROUND IMAGES -->
+    <section class="section-padding bento-section" id="whychoose">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-label" style="color: black;">The Galleria Difference</span>
+                <h2 class="section-title" style="display: block;">Why Choose Us</h2>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Large Feature - Certified Authenticity -->
+                <div class="bento-item large">
+                    <div class="bento-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                    </div>
+                    <div class="bento-overlay"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon"><i class="fas fa-certificate"></i></div>
+                        <h4>Certified Authenticity</h4>
+                        <p>Every piece in our collection comes with a blockchain-backed certificate of authenticity and
+                            provenance records.</p>
+                    </div>
+                </div>
+
+                <!-- Diverse Styles -->
+                <div class="bento-item">
+                    <div class="bento-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="bento-overlay-light"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon"><i class="fas fa-palette"></i></div>
+                        <h4>Diverse Styles</h4>
+                        <p>From Renaissance to Cyberpunk. We curate art across all genres and periods.</p>
+                    </div>
+                </div>
+
+                <!-- Secure Shipping -->
+                <div class="bento-item">
+                    <div class="bento-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="bento-overlay-light"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4>Secure Shipping</h4>
+                        <p>Climate-controlled logistics ensure your artwork arrives in pristine condition.</p>
+                    </div>
+                </div>
+
+                <!-- User-Friendly Interface -->
+                <div class="bento-item wide">
+                    <div class="bento-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                    </div>
+                    <div class="bento-overlay-light"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h4>User-Friendly Interface</h4>
+                        <p>Our platform features advanced filters, AR view capabilities, and a seamless checkout
+                            process.</p>
+                    </div>
+                </div>
+
+                <!-- Artist Support -->
+                <div class="bento-item">
+                    <div class="bento-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="bento-overlay-light"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h4>Artist Support</h4>
+                        <p>We give back 80% of profits directly to our creative community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="section-padding values-section" id="corevalues">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-label" style="color: white;">Our Pillars</span>
+                <h2 class="section-title light" style="display: block;">Core Values</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="value-card h-100">
+                        <div class="value-icon-circle">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Creativity</h4>
+                        <p>Celebrating boundless imagination and original thought.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="value-card h-100">
+                        <div class="value-icon-circle">
+                            <i class="fas fa-stamp"></i>
+                        </div>
+                        <h4>Authenticity</h4>
+                        <p>Ensuring genuine connections between art and audience.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="value-card h-100">
+                        <div class="value-icon-circle">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h4>Quality</h4>
+                        <p>Meticulous curation and high-resolution presentation.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="value-card h-100">
+                        <div class="value-icon-circle">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4>Innovation</h4>
+                        <p>Leveraging technology to redefine the gallery experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Join the Movement</h2>
+            <p>Be part of a community that values beauty, expression, and culture.</p>
+            <a href="Gallery.html" class="btn-gold">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="galleria-footer">
+        <div class="container">
+            <div class="row">
+
+                <!-- Column 1: Logo & Contact -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-brand">
+                        <!-- Using the same logo as navbar -->
+                        <img src="logo.png" alt="Galleria Logo" class="footer-logo">
+                    </div>
+
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>No: 58 A, East Madison Street,<br>Baltimore, MD, USA 4508</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+00-12-34-56-78-9</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>support@galleria.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Divider -->
+                <div class="col-lg-1 d-none d-lg-block">
+                    <div class="footer-divider"></div>
+                </div>
+
+                <!-- Column 2: Featured Links -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0 footer-featured-links">
+                    <h4 class="footer-heading">Home</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Category</a></li>
+                        <li><a href="#">Collections</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Blogs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Useful Links -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-heading">About Us</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Our Company</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Store Directory</a></li>
+                        <li><a href="#">Terms Of Use</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: About Us -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Details</a></li>
+                        <li><a href="#">Contact Form</a></li>
+                        <li><a href="#">Google Maps</a></li>
+                        <li><a href="#">FAQ's</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Social Media -->
+                <div class="col-lg-2 col-md-6">
+                    <h4 class="footer-heading">Social Media</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook-f me-2"></i>Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram me-2"></i>Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-twitter me-2"></i>Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-youtube me-2"></i>Youtube</a></li>
+                        <li><a href="#"><i class="fab fa-snapchat-ghost me-2"></i>Snapchat</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    ©Galleria Art Gallery all rights Reserved
+                </div>
+
+                <div class="payment-methods">
+                    <img src="master card.jpg" alt="Mastercard" class="payment-icon">
+                    <img src="visa.webp" alt="Visa" class="payment-icon">
+                    <img src="Amex.jpg" alt="Amex" class="payment-icon">
+                    <img src="applepay.webp" alt="Apple Pay" class="payment-icon" style="padding: 5px;">
+                    <img src="skrill.jpg" alt="Skrill" class="payment-icon">
+                    <img src="paypal.webp" alt="PayPal" class="payment-icon">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button (Clock Style) -->
+    <div class="back-to-top" onclick="scrollToTop()" title="Back to Top">
+        <div class="clock-face">
+            <div class="clock-hand hour-hand"></div>
+            <div class="clock-hand minute-hand"></div>
+        </div>
+    </div>
+
+
+    <script src="about.js"></script>
+
+    <!-- Bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>

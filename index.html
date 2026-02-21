@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GALLERIA – Art Gallery</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Cinzel:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Megrim&display=swap" rel="stylesheet">
+
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+</head>
+
+<body>
+
+  <!-- ================= FIXED NAVBAR ================= -->
+  <!-- MOVED OUTSIDE of any overflow:hidden containers -->
+  <!-- ================= FIXED NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="index.html">
+        <img src="logo.png" alt="Galleria Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="Gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="Paintings.html">Paintings</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contact Us</a></li>
+        </ul>
+
+        <!-- Cart Icon (Mobile) -->
+        <div class="nav-icons d-flex d-lg-none">
+          <a href="#" class="position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cart Icon (Desktop) -->
+      <div class="nav-icons d-none d-lg-flex">
+        <a href="#" class="position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ================= SHOPPING CART SIDEBAR ================= -->
+  <div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartSidebar" aria-labelledby="cartSidebarLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="cartSidebarLabel">
+        <i class="fas fa-shopping-bag me-2"></i>Your Collection
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <!-- Empty Cart State -->
+      <div id="emptyCart" class="empty-cart-state">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your collection is empty</p>
+        <span>Start adding beautiful paintings to your cart</span>
+      </div>
+
+      <!-- Cart Items Container -->
+      <div id="cartItems" class="cart-items-container"></div>
+
+      <!-- Cart Footer -->
+      <div id="cartFooter" class="cart-footer" style="display: none;">
+        <div class="cart-total-section">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-muted">Subtotal</span>
+            <span id="subtotal" class="text-gold">$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold text-white">Total</span>
+            <span id="totalPrice" class="total-price">$0.00</span>
+          </div>
+        </div>
+        <div class="cart-buttons">
+          <button type="button" class="btn btn-cancel" data-bs-dismiss="offcanvas">Cancel</button>
+          <button type="button" class="btn btn-place-order" onclick="placeOrder()">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content order-modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-body text-center">
+          <div class="success-icon">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3>Order Placed Successfully!</h3>
+          <p>Thank you for your purchase. Your beautiful paintings will be prepared with care and shipped to you soon.
+            &nbsp;</p>
+          <button type="button" class="btn btn-gold" data-bs-dismiss="modal" onclick="clearCart()">Continue
+            Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spacer to prevent content from hiding behind fixed navbar -->
+  <div class="navbar-spacer"></div>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+
+    <!-- Background slides -->
+    <div class="slide active"
+      style="background-image:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('hero.1.jpg')"></div>
+    <div class="slide" style="background-image:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('hero1.jpg')">
+    </div>
+    <div class="slide" style="background-image:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('hero2.jpg')">
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-subtitle" id="heroSubtitle">GLOBAL ART FAIR</p>
+      <h1 class="hero-title" id="heroTitle">GALLERIA</h1>
+      <p class="hero-tagline" id="heroTagline">ADMIRING ARTS</p>
+      <p class="hero-desc" id="heroDesc">Where creativity meets canvas, and every stroke tells a story. Immerse
+        yourself
+        in a world of artistic expression that transcends boundaries and inspires the soul.</p>
+      <a href="Gallery.html" class="hero-link" id="heroLink">View Collection <i class="fas fa-arrow-right ml-2"></i></a>
+    </div>
+
+    <div class="scroll-circle">
+      SCROLL<br><span>DOWN</span>
+    </div>
+
+    <div class="slide-indicators" id="slideIndicators">
+    </div>
+
+    <div class="slide-timer">
+      <div class="timer-bar" id="timerBar"></div>
+    </div>
+
+    <div class="hero-arrows">
+      <button id="prev"><i class="fas fa-chevron-left"></i></button>
+      <button id="next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+  </section>
+
+  <!-- Categories Section -->
+  <section id="paintings" class="py-5">
+    <div class="container-fluid px-md-5">
+      <div class="section-header">
+        <h2>Browse by Category</h2>
+        <span>Find the perfect piece for your space</span>
+      </div>
+      <div class="row g-4">
+        <!-- Abstract -->
+        <div class="col-md-4 col-sm-6">
+          <a href="Paintings.html">
+            <div class="category-card">
+              <img src="abstract1.jpg" alt="Abstract">
+              <div class="category-overlay">
+                <span class="category-name">Abstract</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Landscape -->
+        <div class="col-md-4 col-sm-6">
+          <a href="Paintings.html">
+            <div class="category-card">
+              <img src="lands23.jpg" alt="Landscape">
+              <div class="category-overlay">
+                <span class="category-name">Landscape</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Flower -->
+        <div class="col-md-4 col-sm-6">
+          <a href="Paintings.html">
+            <div class="category-card">
+              <img src="abstract-colourful-acrylic-paint-painting-with-3d-texture-generative-ai-photo.jpg" alt="Flower">
+              <div class="category-overlay">
+                <span class="category-name">Flower</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Nature -->
+        <div class="col-md-4 col-sm-6">
+          <a href="Paintings.html">
+            <div class="category-card">
+              <img src="NurtureNature_Cropped.jpg" alt="Nature">
+              <div class="category-overlay">
+                <span class="category-name">Nature</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Figurative -->
+        <div class="col-md-4 col-sm-6">
+          <a href="Paintings.html">
+            <div class="category-card">
+              <img src="figurative.jpg" alt="Figurative">
+              <div class="category-overlay">
+                <span class="category-name">Figurative</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Section -->
+  <section class="feature-section">
+    <div class="container-fluid px-0">
+      <div class="row g-0 align-items-center">
+        <div class="col-lg-7">
+          <img
+            src="https://images.unsplash.com/photo-1594122230689-45899d9e6f69?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+            alt="Artist Studio" class="feature-img">
+        </div>
+        <div class="col-lg-5">
+          <div class="feature-content">
+            <span class="feature-subtitle">In The Studio</span>
+            <h3 class="feature-title">The Art of Living</h3>
+            <p class="feature-text">We believe that art is not just decoration, but a way of living. Our
+              featured artist
+              this month explores the relationship between space, light, and emotion.</p>
+            <a href="#" class="btn-link-style">Read the Interview</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Freedom of Art Section -->
+  <section class="freedom-section"
+    style="background-image: url('https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');">
+    <div class="freedom-content">
+      <h2 class="freedom-title">Art is Free</h2>
+      <p class="freedom-text">Art cannot be restricted by rules, limits, or boundaries. It is the purest form of
+        expression, capturing emotions that words cannot satisfy. Here, we celebrate the untamed spirit of
+        creativity.
+      </p>
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <section class="art-section" id="collection">
+    <div class="container">
+
+      <h2 class="cards-header">Our New Arts</h2>
+
+      <br><br>
+      <div class="art-grid">
+
+        <!-- CARD -->
+        <div class="art-card">
+          <span class="badge">New</span>
+
+          <div class="img-wrapper">
+            <img class="img-main" src="art collection 1.jpg">
+            <img class="img-hover" src="art collection 2.jpg">
+          </div>
+
+          <h3>Vibrant Artwork</h3>
+          <p class="price">from $45.10</p>
+        </div>
+
+
+        <div class="art-card">
+          <span class="badge">New</span>
+
+          <div class="img-wrapper">
+            <img class="img-main" src="art collection 3.jpg">
+            <img class="img-hover" src="art collection 4.jpg">
+          </div>
+
+          <h3>Living Room Floral Painting</h3>
+          <p class="price">from $42.10</p>
+        </div>
+
+
+        <div class="art-card">
+          <span class="badge">New</span>
+
+          <div class="img-wrapper">
+            <img class="img-main" src="art collection 5.jpg">
+            <img class="img-hover" src="art collection 6.jpg">
+          </div>
+
+          <h3>Cute Bunny Oil Painting</h3>
+          <p class="price">from $35.45</p>
+        </div>
+
+
+        <div class="art-card">
+          <span class="badge">New</span>
+
+          <div class="img-wrapper">
+            <img class="img-main" src="art collection 7.jpg">
+            <img class="img-hover" src="art collection 8.jpg">
+          </div>
+
+          <h3>Coastal City Art</h3>
+          <p class="price">from $50.30</p>
+        </div>
+
+
+        <div class="art-card">
+          <span class="badge">New</span>
+
+          <div class="img-wrapper">
+            <img class="img-main" src="art collection 9.jpg">
+            <img class="img-hover" src="art collection 10.jpg">
+          </div>
+
+          <h3>3D Multicolor Painting</h3>
+          <p class="price">from $25.20</p>
+        </div>
+
+
+        <div class="art-card">
+          <span class="badge">New</span>
+
+          <div class="img-wrapper">
+            <img class="img-main" src="art collection 11.jpg">
+            <img class="img-hover" src="art collection 12.jpg">
+          </div>
+
+          <h3>Modern Water Color Art</h3>
+          <p class="price">from $40.20</p>
+        </div>
+
+
+        <div class="art-card">
+          <span class="badge">New</span>
+
+          <div class="img-wrapper">
+            <img class="img-main" src="art collection 13.jpg">
+            <img class="img-hover" src="art collection 14.jpg">
+          </div>
+
+          <h3>Wild Flower Art</h3>
+          <p class="price">from $30.40</p>
+        </div>
+
+
+        <div class="art-card">
+          <span class="badge">New</span>
+
+          <div class="img-wrapper">
+            <img class="img-main" src="art collection 15.jpg">
+            <img class="img-hover" src="art collection 16.jpg">
+          </div>
+
+          <h3>Cute Birds Art Work</h3>
+          <p class="price">from $39.80</p>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Gallery -->
+  <section class="interactive-gallery" id="events">
+
+    <div class="gallery-header">
+      <h2>FUTURE FEST 2026</h2>
+    </div>
+
+    <div class="gallery-container">
+      <!-- Main Image Area (70%) -->
+      <div class="main-image-container">
+        <div class="main-image-wrapper">
+          <!-- Main Images (will be switched on hover) -->
+          <div class="main-image active" id="main1"
+            style="background-image: url('https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80');">
+          </div>
+          <div class="main-image" id="main2" style="background-image: url('abstract1.jpg');"></div>
+          <div class="main-image" id="main3" style="background-image: url('bhag.jpg');"></div>
+          <div class="main-image" id="main4"
+            style="background-image: url('https://images.unsplash.com/photo-1561489396-888724a1543d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+          </div>
+
+          <!-- Image Info Overlay -->
+          <div class="image-info">
+            <h3 id="currentTitle">SOLO EXHIBITION</h3>
+            <p id="currentDescription">Experience groundbreaking contemporary art in this exclusive
+              exhibition featuring
+              masterpieces from visionary artists worldwide.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thumbnails Column (30%) -->
+      <div class="thumbnails-column">
+        <!-- Thumbnail 1 -->
+        <div class="thumbnail-item active" data-main="main1" data-title="SOLO EXHIBITION"
+          data-description="Experience groundbreaking contemporary art in this exclusive exhibition featuring masterpieces from visionary artists worldwide.">
+          <div class="thumbnail-image"
+            style="background-image: url('https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+          </div>
+          <div class="thumbnail-overlay"></div>
+          <div class="thumbnail-label">SOLO EXHIBITION</div>
+        </div>
+
+        <!-- Thumbnail 2 -->
+        <div class="thumbnail-item" data-main="main2" data-title="SEMINAR EVENTS"
+          data-description="Join industry leaders and artists for insightful discussions on contemporary art trends, techniques, and creative business practices.">
+          <div class="thumbnail-image" style="background-image: url('abstract1.jpg');"></div>
+          <div class="thumbnail-overlay"></div>
+          <div class="thumbnail-label">SEMINAR EVENTS</div>
+        </div>
+
+        <!-- Thumbnail 3 -->
+        <div class="thumbnail-item" data-main="main3" data-title="ABSTRACTS GALLERY"
+          data-description="Immerse yourself in the world of abstract expressionism with bold, innovative works that challenge traditional perspectives.">
+          <div class="thumbnail-image" style="background-image: url('bhag.jpg');"></div>
+          <div class="thumbnail-overlay"></div>
+          <div class="thumbnail-label">ABSTRACTS GALLERY</div>
+        </div>
+
+        <!-- Thumbnail 4 -->
+        <div class="thumbnail-item" data-main="main4" data-title="ART WEEK"
+          data-description="A week-long celebration of creativity featuring virtual exhibitions, live demonstrations, and global networking opportunities.">
+          <div class="thumbnail-image"
+            style="background-image: url('https://images.unsplash.com/photo-1561489396-888724a1543d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+          </div>
+          <div class="thumbnail-overlay"></div>
+          <div class="thumbnail-label">ART WEEK</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Instructions -->
+    <div class="touch-instruction">
+      <i class="fas fa-hand-point-up"></i> Tap on images to switch the main view
+    </div>
+
+  </section>
+
+  <!-- Century Section -->
+  <section class="century-section">
+    <div class="bg-overlay" id="mainBg"></div>
+
+    <ul class="century-list">
+      <li class="century-item active" data-bg="17th Century.PNG">
+        #17th Century
+      </li>
+      <li class="century-item" data-bg="18th Century.jpg">
+        #18th Century
+      </li>
+      <li class="century-item" data-bg="19th Century.jpg">
+        #19th Century
+      </li>
+      <li class="century-item" data-bg="20th Century.jpg">
+        #20th Century
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= TESTIMONIAL SECTION - PERFECTLY FIXED ================= -->
+  <section class="testimonial-section" id="testimonials">
+    <div class="main-wrapper">
+      <div class="slider-track" id="track">
+
+        <div class="slide-item">
+          <div class="row w-100 gx-5 align-items-center">
+            <div class="col-lg-5 art-column">
+              <div class="art-frame">
+                <span class="sale-badge">Sale</span>
+                <img src="testimonial 1.jpg" class="art-image">
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">King And Queen Art Work</h3>
+                <div class="price"><s>$84.60</s> <span class="current">$84.55</span></div>
+              </div>
+            </div>
+            <div class="col-lg-7 content-column">
+              <div>
+                <h2 class="section-title">What They Say About Us</h2>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="description">Strength and balance create a stable and well-designed structure,
+                  where growth
+                  develops through harmony, discipline, and thoughtful refinement. With time and
+                  experience, wisdom and
+                  resilience emerge, adding lasting value and clarity. This balance ensures stability,
+                  purpose, and a
+                  refined presence.</p>
+              </div>
+              <div class="profile-wrapper">
+                <img src="feedback1.jpg" class="profile-img">
+                <div class="profile-info">
+                  <h4>Rahel Viktoria</h4><span>CEO</span>
+                </div>
+                <div class="nav-buttons">
+                  <button class="nav-btn prev-btn"><i class="fas fa-arrow-left"></i></button>
+                  <button class="nav-btn next-btn"><i class="fas fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="row w-100 gx-5 align-items-center">
+            <div class="col-lg-5 art-column">
+              <div class="art-frame">
+                <img src="testimonial 2.jpg" class="art-image">
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">A Masterpiece of Nature</h3>
+                <div class="price"><span class="current">$120.00</span></div>
+              </div>
+            </div>
+            <div class="col-lg-7 content-column">
+              <div>
+                <h2 class="section-title">What They Say About Us</h2>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="description">A well-balanced life grows through patience, care, and steady
+                  effort, building
+                  strength from within. Challenges and experiences shape character, fostering wisdom,
+                  resilience, and
+                  emotional stability. Through harmony and thoughtful structure, one attains clarity,
+                  purpose, and
+                  lasting value.</p>
+              </div>
+              <div class="profile-wrapper">
+                <img src="feedback2.jpg" class="profile-img">
+                <div class="profile-info">
+                  <h4>James Carter</h4><span>Curator</span>
+                </div>
+                <div class="nav-buttons">
+                  <button class="nav-btn prev-btn"><i class="fas fa-arrow-left"></i></button>
+                  <button class="nav-btn next-btn"><i class="fas fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="row w-100 gx-5 align-items-center">
+            <div class="col-lg-5 art-column">
+              <div class="art-frame">
+                <span class="sale-badge" style="background:red; color:white;">Hot</span>
+                <img src="testimonial 3.jpg" class="art-image">
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">Golden Horizon</h3>
+                <div class="price"><span class="current">$250.00</span></div>
+              </div>
+            </div>
+            <div class="col-lg-7 content-column">
+              <div>
+                <h2 class="section-title">What They Say About Us</h2>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="description">Even at times, the body benefits from proper care and balance.
+                  Life requires
+                  steady growth, as challenges shape strength, health, and character. Through
+                  consistent effort and
+                  mindful practices, one achieves stability, resilience, and overall well-being.</p>
+              </div>
+              <div class="profile-wrapper">
+                <img src="feedback3.jpg" class="profile-img">
+                <div class="profile-info">
+                  <h4>Sarah Jenkins</h4><span>Art Director</span>
+                </div>
+                <div class="nav-buttons">
+                  <button class="nav-btn prev-btn"><i class="fas fa-arrow-left"></i></button>
+                  <button class="nav-btn next-btn"><i class="fas fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="row w-100 gx-5 align-items-center">
+            <div class="col-lg-5 art-column">
+              <div class="art-frame">
+                <img src="testimonial 4.jpg" class="art-image">
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">Man With A Dog Portrait</h3>
+                <div class="price"><span class="current">$99.00</span></div>
+              </div>
+            </div>
+            <div class="col-lg-7 content-column">
+              <div>
+                <h2 class="section-title">What They Say About Us</h2>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="description">The body thrives through strong foundations and balanced care.
+                  Consistent effort
+                  and healthy habits build strength, resilience, and stability. With mindful practice
+                  and steady growth,
+                  one achieves clarity, purpose, and overall well-being.</p>
+              </div>
+              <div class="profile-wrapper">
+                <img src="feedback4.jpg" class="profile-img">
+                <div class="profile-info">
+                  <h4>Emily Chen</h4><span>Collector</span>
+                </div>
+                <div class="nav-buttons">
+                  <button class="nav-btn prev-btn"><i class="fas fa-arrow-left"></i></button>
+                  <button class="nav-btn next-btn"><i class="fas fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <div class="Blog-container" id="blogs">
+    <div class="blog-header">
+      <h2>Painting & Art Blog</h2>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-4 col-md-6">
+        <div class="blog-card">
+          <div class="image-container">
+            <img src="Blog-01.jpg" alt="Art 1" class="blog-image">
+          </div>
+          <span class="date">5, April 2024</span>
+          <h3 class="post-title">Brush Mastery Unleashed: Insights From The Artist View</h3>
+          <p class="post-excerpt">The lake is suspended at the gates of the interval of the position. To be at
+            the level
+            of the integer of the world is to be successful. The pure life is accumulated in the island.</p>
+          <a href="#" class="btn-read-more">Read More</a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="blog-card">
+          <div class="image-container">
+            <img src="Blog-02.jpg" alt="Art 2" class="blog-image">
+          </div>
+          <span class="date">5, April 2024</span>
+          <h3 class="post-title">Oil And Canvas Painting: Where Imagination Meets Reality</h3>
+          <p class="post-excerpt">The pain itself is love, and the connection is established. The bow is at
+            the doorstep
+            of the diverse. No gateway to the pillow nor the praise of the suspended intermission</p>
+          <a href="#" class="btn-read-more">Read More</a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="blog-card">
+          <div class="image-container">
+            <img src="Blog-03.jpg" alt="Art 3" class="blog-image">
+          </div>
+          <span class="date">5, April 2024</span>
+          <h3 class="post-title">Art Gallery & Museum: Colors, Stories, And Inspiration</h3>
+          <p class="post-excerpt">The volcano is not a portal for any player. For some, the flavor of the land
+            is a
+            course in this house on the street where it is said. Freedom just for the praise.</p>
+          <a href="#" class="btn-read-more">Read More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="galleria-footer">
+    <div class="container">
+      <div class="row">
+
+        <!-- Column 1: Logo & Contact -->
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <div class="footer-brand">
+            <!-- Using the same logo as navbar -->
+            <img src="logo.png" alt="Galleria Logo" class="footer-logo">
+          </div>
+
+          <ul class="footer-contact">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>No: 58 A, East Madison Street,<br>Baltimore, MD, USA 4508</span>
+            </li>
+            <li>
+              <i class="fas fa-phone-alt"></i>
+              <span>+00-12-34-56-78-9</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>support@galleria.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Divider -->
+        <div class="col-lg-1 d-none d-lg-block">
+          <div class="footer-divider"></div>
+        </div>
+
+        <!-- Column 2: Featured Links -->
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0 footer-featured-links">
+          <h4 class="footer-heading">Home</h4>
+          <ul class="footer-links">
+            <li><a href="#paintings">Category</a></li>
+            <li><a href="#collection">Collections</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#blogs">Blogs</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Useful Links -->
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+          <h4 class="footer-heading">About Us</h4>
+          <ul class="footer-links">
+            <li><a href="about.html#company">Our Company</a></li>
+            <li><a href="about.html#mission">Mission & Vission</a></li>
+            <li><a href="about.html#timeline">Timeline</a></li>
+            <li><a href="about.html#whychoose">Why Choose Us</a></li>
+            <li><a href="about.html#corevalues">Core Values</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: About Us -->
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+          <h4 class="footer-heading">Contact Us</h4>
+          <ul class="footer-links">
+            <li><a href="Contact.html#contact-details">Contact Details</a></li>
+            <li><a href="Contact.html#contact-form">Contact Form</a></li>
+            <li><a href="Contact.html#google-maps">Google Maps</a></li>
+            <li><a href="Contact.html#faq">FAQ's</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Social Media -->
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-heading">Social Media</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.facebook.com"><i class="fab fa-facebook-f me-2"></i>Facebook</a></li>
+            <li><a href="https://www.instagram.com"><i class="fab fa-instagram me-2"></i>Instagram</a></li>
+            <li><a href="https://www.twitter.com"><i class="fab fa-twitter me-2"></i>Twitter</a></li>
+            <li><a href="https://www.youtube.com"><i class="fab fa-youtube me-2"></i>Youtube</a></li>
+            <li><a href="https://www.snapchat.com"><i class="fab fa-snapchat-ghost me-2"></i>Snapchat</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div class="copyright">
+          ©Galleria Art Gallery all rights Reserved
+        </div>
+
+        <div class="payment-methods">
+          <img src="master card.jpg" alt="Mastercard" class="payment-icon">
+          <img src="visa.webp" alt="Visa" class="payment-icon">
+          <img src="Amex.jpg" alt="Amex" class="payment-icon">
+          <img src="applepay.webp" alt="Apple Pay" class="payment-icon" style="padding: 5px;">
+          <img src="skrill.jpg" alt="Skrill" class="payment-icon">
+          <img src="paypal.webp" alt="PayPal" class="payment-icon">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button (Clock Style) -->
+  <div class="back-to-top" onclick="scrollToTop()" title="Back to Top">
+    <div class="clock-face">
+      <div class="clock-hand hour-hand"></div>
+      <div class="clock-hand minute-hand"></div>
+    </div>
+  </div>
+
+
+
+  <script src="script.js"></script>
+
+  <!-- Bootstrap js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
